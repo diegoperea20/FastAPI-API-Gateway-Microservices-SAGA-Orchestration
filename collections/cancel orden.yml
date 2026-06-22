@@ -1,0 +1,23 @@
+info:
+  name: cancel orden
+  type: http
+  seq: 5
+
+http:
+  method: PUT
+  url: http://localhost:8000/api/v1/orders/f79c1617-3093-44c0-a0fa-b9a0f6f1a36d
+  body:
+    type: json
+    data: |-
+      {
+        "status":"cancelled"
+      }
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxYzk2MDNiNS1jNTU2LTQ0ZTMtYTg2YS02MmE1ZjNjZGMzNzAiLCJlbWFpbCI6InVzZXJAZXhhbXBsZS5jb20iLCJleHAiOjE3ODIxNjg4NDEsImlhdCI6MTc4MjE2Nzk0MSwidHlwZSI6ImFjY2VzcyJ9.V6aJFz6FhFlLVid1NjCScIyAdU9PpEnYOy2RPC2Mvsg
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

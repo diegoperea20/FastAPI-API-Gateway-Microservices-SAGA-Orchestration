@@ -1,0 +1,79 @@
+services:
+  users-service:
+    build:
+      context: .
+      dockerfile: services/users/Dockerfile
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./services/users:/app/services/users
+      - ./shared:/app/shared
+      - users_data:/app/data
+    environment:
+      - DATABASE_URL=sqlite:///./data/users.db
+      - SECRET_KEY=users-dev-secret-key
+    command: >
+      sh -c "uv sync && uvicorn services.users.app.main:app --host 0.0.0.0 --port 8001 --reload"
+
+  products-service:
+    build:
+      context: .
+      dockerfile: services/products/Dockerfile
+    ports:
+      - "8002:8002"
+    volumes:
+      - ./services/products:/app/services/products
+      - ./shared:/app/shared
+      - products_data:/app/data
+    environment:
+      - DATABASE_URL=sqlite:///./data/products.db
+      - SECRET_KEY=products-dev-secret-key
+    command: >
+      sh -c "uv sync && uvicorn services.products.app.main:app --host 0.0.0.0 --port 8002 --reload"
+
+  orders-service:
+    build:
+      context: .
+      dockerfile: services/orders/Dockerfile
+    ports:
+      - "8003:8003"
+    volumes:
+      - ./services/orders:/app/services/orders
+      - ./shared:/app/shared
+      - orders_data:/app/data
+    environment:
+      - DATABASE_URL=sqlite:///./data/orders.db
+      - SECRET_KEY=orders-dev-secret-key
+      - PRODUCTS_SERVICE_URL=http://products-service:8002
+      - USERS_SERVICE_URL=http://users-service:8001
+    command: >
+      sh -c "uv sync && uvicorn services.orders.app.main:app --host 0.0.0.0 --port 8003 --reload"
+    depends_on:
+      - users-service
+      - products-service
+
+  api-gateway:
+    build:
+      context: .
+      dockerfile: gateway/Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./gateway:/app/gateway
+      - ./shared:/app/shared
+    environment:
+      - SECRET_KEY=gateway-dev-secret-key
+      - USERS_SERVICE_URL=http://users-service:8001
+      - PRODUCTS_SERVICE_URL=http://products-service:8002
+      - ORDERS_SERVICE_URL=http://orders-service:8003
+    command: >
+      sh -c "uv sync && uvicorn gateway.app.main:app --host 0.0.0.0 --port 8000 --reload"
+    depends_on:
+      - users-service
+      - products-service
+      - orders-service
+
+volumes:
+  users_data:
+  products_data:
+  orders_data:

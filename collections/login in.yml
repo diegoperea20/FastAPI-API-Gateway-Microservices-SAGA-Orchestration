@@ -1,0 +1,21 @@
+info:
+  name: login in
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: http://localhost:8000/api/v1/users/auth/login
+  body:
+    type: json
+    data: |+
+      {
+        "email": "user@example.com",
+        "password": "securepass123"
+      }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

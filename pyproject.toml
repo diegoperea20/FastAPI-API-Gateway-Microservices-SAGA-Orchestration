@@ -1,0 +1,13 @@
+[project]
+name = "fastapigateway"
+version = "0.1.0"
+description = "FastAPI API Gateway with Users, Products, and Orders microservices"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.uv.workspace]
+members = [
+    "shared",
+    "services/*",
+    "gateway",
+]

@@ -1,0 +1,28 @@
+info:
+  name: create orden
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: http://localhost:8000/api/v1/orders/
+  body:
+    type: json
+    data: |-
+      {
+        "items": [
+          {
+            "product_id": "d25166a3-9340-40c2-8be0-13ec706de208",
+            "quantity": 2
+          }
+        ]
+      }
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxYzk2MDNiNS1jNTU2LTQ0ZTMtYTg2YS02MmE1ZjNjZGMzNzAiLCJlbWFpbCI6InVzZXJAZXhhbXBsZS5jb20iLCJleHAiOjE3ODIxNjc3ODAsImlhdCI6MTc4MjE2Njg4MCwidHlwZSI6ImFjY2VzcyJ9.Vfqzmtujg9cml1IKrLxE31RZEX82mVAJI1mLAuzRXDU
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

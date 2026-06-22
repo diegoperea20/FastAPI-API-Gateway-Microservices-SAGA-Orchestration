@@ -1,0 +1,20 @@
+info:
+  name: list products
+  type: http
+  seq: 6
+
+http:
+  method: GET
+  url: http://localhost:8000/api/v1/products/
+  body:
+    type: json
+    data: ""
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxYzk2MDNiNS1jNTU2LTQ0ZTMtYTg2YS02MmE1ZjNjZGMzNzAiLCJlbWFpbCI6InVzZXJAZXhhbXBsZS5jb20iLCJleHAiOjE3ODIxNjc3ODAsImlhdCI6MTc4MjE2Njg4MCwidHlwZSI6ImFjY2VzcyJ9.Vfqzmtujg9cml1IKrLxE31RZEX82mVAJI1mLAuzRXDU
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
